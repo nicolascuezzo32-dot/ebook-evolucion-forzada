@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVOLUCIÓN FORZADA - El Sistema Completo de Rendimiento Extremo</title>
+    <meta name="description" content="El conocimiento que los operadores de élite no comparten. Descubre el sistema completo para operar al máximo de tu capacidad biológica y mental.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           RESET & ROOT VARIABLES
+           ======================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color System */
+            --black: #0a0a0a;
+            --black-pure: #000000;
+            --red: #ff0033;
+            --red-dark: #cc0029;
+            --red-glow: rgba(255, 0, 51, 0.3);
+            --white: #fafafa;
+            --white-pure: #ffffff;
+            --gray: #1a1a1a;
+            --gray-medium: #2a2a2a;
+            --gray-light: #3a3a3a;
+            --gray-lighter: #4a4a4a;
+            --accent: #00ff88;
+            --accent-dark: #00cc6a;
+            --accent-glow: rgba(0, 255, 136, 0.2);
+            
+            /* Typography */
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'JetBrains Mono', monospace;
+            --font-alt: 'Space Grotesk', sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 6rem;
+            --space-xxl: 8rem;
+            
+            /* Animation */
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.4s ease;
+            --transition-slow: 0.6s ease;
+            
+            /* Effects */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-glow-red: 0 0 20px var(--red-glow);
+            --shadow-glow-accent: 0 0 20px var(--accent-glow);
+        }
+
+        /* ========================================
+           BASE STYLES
+           ======================================== */
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Animated noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 100;
+            animation: noise 8s steps(10) infinite;
+        }
+
+        @keyframes noise {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+        }
+
+        /* Gradient mesh background */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, var(--red-glow) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--accent-glow) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 51, 0.1) 0%, transparent 40%);
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 1;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.3; }
+        }
+
+        /* ========================================
+           LOADING BAR
+           ======================================== */
+        
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gray);
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .loading-bar-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--red), var(--accent));
+            animation: loadProgress 1.5s ease forwards;
+            box-shadow: 0 0 10px var(--red);
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ========================================
+           CONTAINER & LAYOUT
+           ======================================== */
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            padding: var(--space-xl) 0;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all var(--transition-slow);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            margin-bottom: var(--space-md);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: var(--space-md);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            margin-bottom: var(--space-sm);
+        }
+
+        h4 {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            margin-bottom: var(--space-sm);
+        }
+
+        p {
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            margin-bottom: var(--space-sm);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .text-red {
+            color: var(--red);
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .text-gray {
+            color: #888;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-uppercase {
+            text-transform: uppercase;
+        }
+
+        .font-display {
+            font-family: var(--font-display);
+        }
+
+        .font-mono {
+            font-family: var(--font-body);
+        }
+
+        /* ========================================
+           BUTTONS & CTA
+           ======================================== */
+        
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white-pure);
+            box-shadow: 
+                0 4px 15px rgba(255, 0, 51, 0.4),
+                inset 0 0 0 2px var(--red-dark);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--white);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 25px rgba(255, 0, 51, 0.6),
+                inset 0 0 0 2px var(--red);
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-pulse {
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 
+                    0 4px 15px rgba(255, 0, 51, 0.4),
+                    inset 0 0 0 2px var(--red-dark);
+            }
+            50% {
+                box-shadow: 
+                    0 4px 25px rgba(255, 0, 51, 0.8),
+                    0 0 40px rgba(255, 0, 51, 0.4),
+                    inset 0 0 0 2px var(--red);
+            }
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--black-pure);
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: var(--space-xxl) 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, var(--black) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.9;
+            margin-bottom: var(--space-md);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title .glitch {
+            position: relative;
+            display: inline-block;
+            color: var(--white);
+            animation: glitch-skew 2s ease infinite;
+        }
+
+        .hero-title .glitch::before,
+        .hero-title .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-title .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--red);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .hero-title .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--accent);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 31px, 0); }
+            5% { clip: rect(70px, 9999px, 71px, 0); }
+            10% { clip: rect(31px, 9999px, 90px, 0); }
+            15% { clip: rect(2px, 9999px, 35px, 0); }
+            20% { clip: rect(50px, 9999px, 100px, 0); }
+            25% { clip: rect(20px, 9999px, 60px, 0); }
+            30% { clip: rect(80px, 9999px, 15px, 0); }
+            35% { clip: rect(5px, 9999px, 45px, 0); }
+            40% { clip: rect(65px, 9999px, 75px, 0); }
+            45% { clip: rect(25px, 9999px, 85px, 0); }
+            50% { clip: rect(95px, 9999px, 25px, 0); }
+            55% { clip: rect(15px, 9999px, 55px, 0); }
+            60% { clip: rect(75px, 9999px, 5px, 0); }
+            65% { clip: rect(35px, 9999px, 95px, 0); }
+            70% { clip: rect(55px, 9999px, 65px, 0); }
+            75% { clip: rect(45px, 9999px, 35px, 0); }
+            80% { clip: rect(85px, 9999px, 45px, 0); }
+            85% { clip: rect(40px, 9999px, 80px, 0); }
+            90% { clip: rect(60px, 9999px, 20px, 0); }
+            95% { clip: rect(30px, 9999px, 70px, 0); }
+            100% { clip: rect(90px, 9999px, 10px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(25px, 9999px, 40px, 0); }
+            10% { clip: rect(75px, 9999px, 30px, 0); }
+            15% { clip: rect(45px, 9999px, 90px, 0); }
+            20% { clip: rect(15px, 9999px, 70px, 0); }
+            25% { clip: rect(85px, 9999px, 20px, 0); }
+            30% { clip: rect(35px, 9999px, 80px, 0); }
+            35% { clip: rect(95px, 9999px, 50px, 0); }
+            40% { clip: rect(20px, 9999px, 60px, 0); }
+            45% { clip: rect(70px, 9999px, 10px, 0); }
+            50% { clip: rect(40px, 9999px, 95px, 0); }
+            55% { clip: rect(60px, 9999px, 35px, 0); }
+            60% { clip: rect(30px, 9999px, 75px, 0); }
+            65% { clip: rect(80px, 9999px, 25px, 0); }
+            70% { clip: rect(50px, 9999px, 85px, 0); }
+            75% { clip: rect(10px, 9999px, 55px, 0); }
+            80% { clip: rect(90px, 9999px, 15px, 0); }
+            85% { clip: rect(55px, 9999px, 65px, 0); }
+            90% { clip: rect(25px, 9999px, 45px, 0); }
+            95% { clip: rect(75px, 9999px, 5px, 0); }
+            100% { clip: rect(5px, 9999px, 100px, 0); }
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            10% { transform: skew(-2deg); }
+            20% { transform: skew(1deg); }
+            30% { transform: skew(-1deg); }
+            40% { transform: skew(2deg); }
+            50% { transform: skew(-1deg); }
+            60% { transform: skew(1deg); }
+            70% { transform: skew(0deg); }
+            80% { transform: skew(-1deg); }
+            90% { transform: skew(1deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--accent);
+            margin-bottom: var(--space-lg);
+            font-family: var(--font-display);
+            letter-spacing: 0.15em;
+        }
+
+        .hero-hook {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            max-width: 800px;
+            margin: 0 auto var(--space-lg);
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+        }
+
+        .hero-hook strong {
+            color: var(--red);
+            font-weight: 500;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: var(--space-lg);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            opacity: 0.6;
+            animation: bounce 2s ease infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-family: var(--font-body);
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(180deg, var(--red), transparent);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* ========================================
+           PROBLEM SECTION
+           ======================================== */
+        
+        .problem-section {
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray) 50%, var(--black) 100%);
+            padding: var(--space-xxl) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--accent);
+            text-transform: uppercase;
+            font-family: var(--font-body);
+        }
+
+        .section-title {
+            margin-bottom: var(--space-md);
+        }
+
+        .section-description {
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .problem-card {
+            background: var(--gray);
+            padding: var(--space-lg);
+            border: 1px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--red);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform var(--transition-medium);
+        }
+
+        .problem-card:hover {
+            border-color: var(--red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 0, 51, 0.2);
+        }
+
+        .problem-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .problem-number {
+            font-size: 4rem;
+            font-family: var(--font-display);
+            color: var(--red);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: var(--space-sm);
+        }
+
+        .problem-title {
+            font-size: 1.8rem;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+        }
+
+        .problem-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .problem-stat {
+            display: inline-block;
+            margin-top: var(--space-md);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(255, 0, 51, 0.1);
+            border-left: 3px solid var(--red);
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ========================================
+           REVELATION SECTION
+           ======================================== */
+        
+        .revelation-section {
+            padding: var(--space-xxl) 0;
+            background: var(--black);
+        }
+
+        .revelation-intro {
+            max-width: 900px;
+            margin: 0 auto var(--space-xl);
+            text-align: center;
+        }
+
+        .revelation-intro p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .revelation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .revelation-item {
+            background: linear-gradient(135deg, var(--gray) 0%, var(--gray-medium) 100%);
+            padding: var(--space-lg);
+            border: 1px solid var(--gray-light);
+            position: relative;
+            transition: all var(--transition-medium);
+        }
+
+        .revelation-item::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(135deg, var(--red), var(--accent));
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+            z-index: -1;
+        }
+
+        .revelation-item:hover {
+            border-color: transparent;
+            transform: scale(1.03);
+        }
+
+        .revelation-item:hover::after {
+            opacity: 1;
+        }
+
+        .revelation-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+
+        .revelation-label {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: var(--space-sm);
+            font-family: var(--font-body);
+        }
+
+        .revelation-title {
+            font-size: 1.6rem;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+        }
+
+        .revelation-description {
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.7;
+            margin-bottom: var(--space-md);
+        }
+
+        .revelation-insight {
+            padding: var(--space-sm);
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 2px solid var(--accent);
+            font-size: 0.95rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* ========================================
+           MASTERS SECTION
+           ======================================== */
+        
+        .masters-section {
+            padding: var(--space-xxl) 0;
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray) 100%);
+        }
+
+        .masters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .master-card {
+            background: var(--gray-medium);
+            padding: var(--space-lg);
+            text-align: center;
+            border: 2px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+        }
+
+        .master-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 51, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .master-card:hover::before {
+            left: 100%;
+        }
+
+        .master-card:hover {
+            border-color: var(--red);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 0, 51, 0.3);
+        }
+
+        .master-name {
+            font-size: 1.8rem;
+            margin-bottom: var(--space-sm);
+            color: var(--white);
+        }
+
+        .master-title {
+            font-size: 0.9rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: var(--space-md);
+            font-family: var(--font-body);
+        }
+
+        .master-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .master-quote {
+            margin-top: var(--space-md);
+            padding: var(--space-sm);
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--red);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ========================================
+           PHASES SECTION
+           ======================================== */
+        
+        .phases-section {
+            padding: var(--space-xxl) 0;
+            background: var(--black);
+        }
+
+        .phase-container {
+            margin-top: var(--space-xl);
+        }
+
+        .phase-block {
+            margin-bottom: var(--space-xl);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all var(--transition-slow);
+        }
+
+        .phase-block.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .phase-block:nth-child(even) {
+            transform: translateX(50px);
+        }
+
+        .phase-block:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-lg);
+            background: linear-gradient(135deg, var(--gray) 0%, var(--gray-medium) 100%);
+            border-left: 5px solid var(--red);
+        }
+
+        .phase-number {
+            font-size: 5rem;
+            font-family: var(--font-display);
+            color: var(--red);
+            line-height: 1;
+            opacity: 0.4;
+        }
+
+        .phase-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .phase-info .phase-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-family: var(--font-body);
+            letter-spacing: 0.1em;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .chapter-item {
+            background: var(--gray);
+            padding: var(--space-md);
+            border: 1px solid var(--gray-light);
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .chapter-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform var(--transition-medium);
+        }
+
+        .chapter-item:hover {
+            background: var(--gray-medium);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .chapter-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .chapter-number {
+            font-size: 0.8rem;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: var(--space-xs);
+            font-family: var(--font-body);
+        }
+
+        .chapter-title {
+            font-size: 1.2rem;
+            margin-bottom: var(--space-sm);
+            font-family: var(--font-display);
+            letter-spacing: 0.05em;
+        }
+
+        .chapter-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .phase-features {
+            margin-top: var(--space-lg);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .feature-badge {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid var(--accent);
+        }
+
+        .feature-badge-icon {
+            font-size: 1.5rem;
+        }
+
+        .feature-badge-text {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ========================================
+           SYSTEM SECTION
+           ======================================== */
+        
+        .system-section {
+            padding: var(--space-xxl) 0;
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray) 50%, var(--black) 100%);
+        }
+
+        .system-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .system-card {
+            background: var(--gray);
+            padding: var(--space-lg);
+            border: 2px solid var(--gray-light);
+            position: relative;
+            transition: all var(--transition-medium);
+        }
+
+        .system-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--red), var(--accent));
+            opacity: 0;
+            z-index: -1;
+            transition: opacity var(--transition-medium);
+        }
+
+        .system-card:hover {
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        .system-card:hover::after {
+            opacity: 1;
+        }
+
+        .system-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .system-title {
+            font-size: 1.6rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .system-description {
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.7;
+        }
+
+        .system-list {
+            margin-top: var(--space-md);
+            list-style: none;
+        }
+
+        .system-list li {
+            padding-left: var(--space-md);
+            position: relative;
+            margin-bottom: var(--space-sm);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .system-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* ========================================
+           URGENCY SECTION
+           ======================================== */
+        
+        .urgency-section {
+            padding: var(--space-xxl) 0;
+            background: var(--black);
+            text-align: center;
+        }
+
+        .urgency-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .urgency-statement {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            line-height: 1.6;
+            margin-bottom: var(--space-lg);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .urgency-statement strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .urgency-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin: var(--space-xl) 0;
+        }
+
+        .metric-box {
+            padding: var(--space-lg);
+            background: var(--gray);
+            border: 2px solid var(--red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 0, 51, 0.1), transparent);
+        }
+
+        .metric-number {
+            font-size: 4rem;
+            font-family: var(--font-display);
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: var(--space-sm);
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ========================================
+           FINAL CTA SECTION
+           ======================================== */
+        
+        .final-cta-section {
+            padding: var(--space-xxl) 0;
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray) 100%);
+            text-align: center;
+        }
+
+        .final-cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .decision-frame {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .decision-option {
+            padding: var(--space-lg);
+            border: 2px solid;
+            position: relative;
+        }
+
+        .decision-option.current {
+            border-color: var(--gray-light);
+            background: var(--gray-medium);
+        }
+
+        .decision-option.future {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), transparent);
+        }
+
+        .decision-label {
+            font-size: 1.3rem;
+            font-family: var(--font-display);
+            margin-bottom: var(--space-md);
+            letter-spacing: 0.1em;
+        }
+
+        .decision-option.current .decision-label {
+            color: #888;
+        }
+
+        .decision-option.future .decision-label {
+            color: var(--accent);
+        }
+
+        .decision-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .decision-list li {
+            padding: var(--space-sm) 0;
+            padding-left: var(--space-md);
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .decision-option.current .decision-list li {
+            color: #888;
+        }
+
+        .decision-option.current .decision-list li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: var(--red);
+        }
+
+        .decision-option.future .decision-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .price-note {
+            margin-top: var(--space-lg);
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+
+        /* ========================================
+           DISCLAIMER SECTION
+           ======================================== */
+        
+        .disclaimer-section {
+            padding: var(--space-lg) 0;
+            background: var(--gray-medium);
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .disclaimer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .disclaimer-title {
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-family: var(--font-display);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        
+        @media (max-width: 768px) {
+            :root {
+                --space-xs: 0.4rem;
+                --space-sm: 0.8rem;
+                --space-md: 1.5rem;
+                --space-lg: 3rem;
+                --space-xl: 4rem;
+                --space-xxl: 5rem;
+            }
+
+            .hero {
+                min-height: 90vh;
+                padding: var(--space-lg) 0;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 10vw, 5rem);
+            }
+
+            .section {
+                padding: var(--space-lg) 0;
+            }
+
+            .problem-grid,
+            .revelation-grid,
+            .masters-grid,
+            .system-grid,
+            .chapters-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+
+            .decision-frame {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+                width: 100%;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .phase-number {
+                font-size: 3.5rem;
+            }
+
+            .urgency-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 12vw, 4rem);
+            }
+
+            h2 {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+            }
+
+            .container {
+                padding: 0 var(--space-sm);
+            }
+
+            .problem-card,
+            .revelation-item,
+            .master-card,
+            .system-card {
+                padding: var(--space-md);
+            }
+        }
+
+        /* ========================================
+           UTILITY CLASSES
+           ======================================== */
+        
+        .mb-xs { margin-bottom: var(--space-xs); }
+        .mb-sm { margin-bottom: var(--space-sm); }
+        .mb-md { margin-bottom: var(--space-md); }
+        .mb-lg { margin-bottom: var(--space-lg); }
+        .mb-xl { margin-bottom: var(--space-xl); }
+
+        .mt-xs { margin-top: var(--space-xs); }
+        .mt-sm { margin-top: var(--space-sm); }
+        .mt-md { margin-top: var(--space-md); }
+        .mt-lg { margin-top: var(--space-lg); }
+        .mt-xl { margin-top: var(--space-xl); }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn var(--transition-slow) ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Bar -->
+    <div class="loading-bar">
+        <div class="loading-bar-progress"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="glitch" data-text="EVOLUCIÓN FORZADA">EVOLUCIÓN FORZADA</span>
+            </h1>
+            <p class="hero-subtitle">EL SISTEMA COMPLETO DE RENDIMIENTO EXTREMO</p>
+            <div class="hero-hook">
+                Existe un conocimiento que no está prohibido, <strong>pero permanece invisible para la mayoría</strong>. No porque sea secreto, sino porque requiere cruzar una línea que pocos están dispuestos a cruzar. Los operadores de élite, los filósofos estoicos, los atletas de ultra-resistencia... todos comparten protocolos específicos que <strong>no se enseñan en universidades ni se venden en librerías convencionales</strong>. Este sistema reúne ese conocimiento en un solo lugar.
+            </div>
+            <a href="https://pay.hotmart.com/V104363927J" class="btn btn-primary btn-pulse">ACCEDER AL SISTEMA COMPLETO</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Descubre más</span>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section problem-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">LA VERDAD QUE NADIE TE DICE</span>
+                <h2 class="section-title text-red">ESTÁS OPERANDO CON LOS FRENOS PUESTOS</h2>
+                <p class="section-description">
+                    Y lo peor es que ni siquiera lo sabes. Tu rendimiento actual es una fracción de lo que tu biología permite.
+                </p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-number">01</div>
+                    <h3 class="problem-title">OPERAS AL 40% SIN SABERLO</h3>
+                    <p class="problem-description">
+                        Tu cerebro tiene un "gobernador" que te detiene cuando alcanzas el 40% de tu capacidad real. No es falta de motivación. Es un mecanismo de protección que puedes aprender a negociar. Los Navy SEALs lo saben. Los ultra-maratonistas lo dominan. Tú todavía ni siquiera sabes que existe.
+                    </p>
+                    <span class="problem-stat">60% DE CAPACIDAD INEXPLORADA</span>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">02</div>
+                    <h3 class="problem-title">TU HARDWARE ESTÁ SABOTEADO</h3>
+                    <p class="problem-description">
+                        Cada día tus neuronas se están "tostando" por dentro (glicación), tu cerebro se encoge por deshidratación del 1%, tus señales neuronales viajan lentas porque tus "cables" tienen aislante barato (grasas de mala calidad). Estás corriendo el maratón de la vida con zapatos rotos y nadie te lo dijo.
+                    </p>
+                    <span class="problem-stat">DEGRADACIÓN DIARIA ACUMULADA</span>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">03</div>
+                    <h3 class="problem-title">LA INDUSTRIA TE VENDE MENTIRAS</h3>
+                    <p class="problem-description">
+                        "Sé más positivo", "visualiza el éxito", "piensa en grande". Todo vacío. Mientras tanto, ignoran la química de tu sangre, el sistema de limpieza nocturno de tu cerebro (glinfático), y cómo tu corteza prefrontal gasta glucosa como si fuera agua. El rendimiento extremo no es motivación. Es biología aplicada.
+                    </p>
+                    <span class="problem-stat">TEORÍA SIN PROTOCOLO = CERO RESULTADOS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Revelation Section -->
+    <section class="section revelation-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">LO QUE DESCUBRIRÁS DENTRO</span>
+                <h2 class="section-title text-accent">12 REVELACIONES QUE CAMBIARÁN TODO</h2>
+                <div class="revelation-intro">
+                    <p>
+                        No son consejos. Son <strong>mecanismos biológicos específicos</strong> que puedes hackear hoy mismo. Cada uno con su protocolo de implementación. Cada uno verificable y medible.
+                    </p>
+                </div>
+            </div>
+
+            <div class="revelation-grid">
+                <div class="revelation-item">
+                    <span class="revelation-icon">🧠</span>
+                    <span class="revelation-label">Módulo 1</span>
+                    <h3 class="revelation-title">EL GOBERNADOR QUE TE MIENTE</h3>
+                    <p class="revelation-description">
+                        Descubre el límite del 40% que tu cerebro impone como "protección". Aprende los protocolos exactos de David Goggins y los Navy SEALs para negociar con este sistema y acceder a tu verdadera capacidad.
+                    </p>
+                    <div class="revelation-insight">
+                        "Cuando tu mente te dice que terminaste, apenas has usado el 40% de lo que tienes."
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">🔥</span>
+                    <span class="revelation-label">Módulo 2</span>
+                    <h3 class="revelation-title">EL TOSTADO INTERNO</h3>
+                    <p class="revelation-description">
+                        La glicación está caramelizando tus neuronas cada día. No es metáfora. Es el azúcar en tu sangre formando cristales que dañan proteínas cerebrales. Protocolos específicos para revertir el daño.
+                    </p>
+                    <div class="revelation-insight">
+                        Control del azúcar en sangre = control de tu hardware neural.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">💧</span>
+                    <span class="revelation-label">Módulo 3</span>
+                    <h3 class="revelation-title">EL CEREBRO QUE SE ENCOGE</h3>
+                    <p class="revelation-description">
+                        1% de deshidratación = colapso cognitivo del 5-10%. Tu cerebro es 75% agua. La mayoría opera constantemente deshidratado. Protocolo de hidratación estratégica para rendimiento máximo.
+                    </p>
+                    <div class="revelation-insight">
+                        No es "beber más agua". Es timing, minerales, y temperatura específica.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">⚡</span>
+                    <span class="revelation-label">Módulo 4</span>
+                    <h3 class="revelation-title">CABLES CON AISLANTE BARATO</h3>
+                    <p class="revelation-description">
+                        Tus señales neuronales viajan por "cables" (axones) con "aislante" (mielina). La calidad de las grasas que comes determina la velocidad de tu pensamiento. Literalmente.
+                    </p>
+                    <div class="revelation-insight">
+                        Omega-3 DHA específico = velocidad de procesamiento cognitivo aumentada.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">🌙</span>
+                    <span class="revelation-label">Módulo 5</span>
+                    <h3 class="revelation-title">EL CAMIÓN DE BASURA NOCTURNO</h3>
+                    <p class="revelation-description">
+                        Tu sistema glinfático limpia toxinas cerebrales SOLO durante el sueño profundo. Sin esto, operas con "basura acumulada" que frena todo. Protocolo de sueño de operadores de élite.
+                    </p>
+                    <div class="revelation-insight">
+                        El sueño no es descanso. Es mantenimiento crítico del sistema.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">❄️</span>
+                    <span class="revelation-label">Módulo 6</span>
+                    <h3 class="revelation-title">LA QUÍMICA DE LA SANGRE FRÍA</h3>
+                    <p class="revelation-description">
+                        Wim Hof no es un superhombre. Es alguien que entiende cómo manipular el pH de su sangre mediante respiración específica. Protocolo completo de respiración táctica para control fisiológico.
+                    </p>
+                    <div class="revelation-insight">
+                        3 minutos de protocolo = cambios mensurables en química sanguínea.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">💪</span>
+                    <span class="revelation-label">Módulo 7</span>
+                    <h3 class="revelation-title">EL FERTILIZANTE NEURAL</h3>
+                    <p class="revelation-description">
+                        El ejercicio en Zona 2 libera BDNF (factor neurotrófico derivado del cerebro) - "fertilizante para neuronas". No cualquier ejercicio. Zona 2 específica. Protocolo exacto incluido.
+                    </p>
+                    <div class="revelation-insight">
+                        45 minutos diarios en Zona 2 = crecimiento neural verificable.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">🎯</span>
+                    <span class="revelation-label">Módulo 8</span>
+                    <h3 class="revelation-title">LA ECONOMÍA DE LAS DECISIONES</h3>
+                    <p class="revelation-description">
+                        Tu corteza prefrontal tiene un "presupuesto" de glucosa. Cada decisión gasta. Cuando se agota, tomas decisiones estúpidas. Protocolo de gestión de glucosa cerebral para decisiones críticas.
+                    </p>
+                    <div class="revelation-insight">
+                        Decisiones importantes = mañana + glucosa estable + cerebro descansado.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">🛡️</span>
+                    <span class="revelation-label">Módulo 9</span>
+                    <h3 class="revelation-title">LA ARMADURA PSICOLÓGICA</h3>
+                    <p class="revelation-description">
+                        Marco Aurelio enfrentó plagas, traiciones y guerras. Su protocolo: separar lo que controlas de lo que no. Sistema estoico completo para resistencia mental bajo presión extrema.
+                    </p>
+                    <div class="revelation-insight">
+                        "Tienes poder sobre tu mente, no sobre eventos externos. Reconoce esto y encontrarás fuerza."
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">⚔️</span>
+                    <span class="revelation-label">Módulo 10</span>
+                    <h3 class="revelation-title">EL PROTOCOLO DEL OPERADOR</h3>
+                    <p class="revelation-description">
+                        Mark Divine entrenó SEALs para funcionar en caos absoluto. Su sistema: "Caja de Respiración" + visualización específica + control de diálogo interno. Protocolo completo paso a paso.
+                    </p>
+                    <div class="revelation-insight">
+                        4 segundos inhalar - 4 sostener - 4 exhalar - 4 sostener = control bajo fuego.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">🔨</span>
+                    <span class="revelation-label">Módulo 11</span>
+                    <h3 class="revelation-title">LA FÓRMULA DEL RENDIMIENTO RELENTLESS</h3>
+                    <p class="revelation-description">
+                        Tim Grover entrenó a Jordan y Kobe. Su secreto: no motivación, sino ENFOQUE SOSTENIDO en lo que importa. Sistema completo para mantener intensidad sin burnout.
+                    </p>
+                    <div class="revelation-insight">
+                        Los buenos quieren ser grandes. Los grandes quieren ser inolvidables.
+                    </div>
+                </div>
+
+                <div class="revelation-item">
+                    <span class="revelation-icon">🎖️</span>
+                    <span class="revelation-label">Módulo 12</span>
+                    <h3 class="revelation-title">EL SIGNIFICADO EN EL SUFRIMIENTO</h3>
+                    <p class="revelation-description">
+                        Viktor Frankl sobrevivió Auschwitz. Su descubrimiento: quien tiene un "por qué" puede soportar cualquier "cómo". Logoterapia aplicada para encontrar propósito incluso en el infierno.
+                    </p>
+                    <div class="revelation-insight">
+                        "Entre el estímulo y la respuesta hay un espacio. En ese espacio está nuestro poder de elegir."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masters Section -->
+    <section class="section masters-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">CONSTRUIDO SOBRE GIGANTES</span>
+                <h2 class="section-title">8 MAESTROS. 8 SISTEMAS.</h2>
+                <p class="section-description">
+                    Este no es un libro de teoría motivacional. Es la destilación de protocolos probados en los entornos más extremos que existen.
+                </p>
+            </div>
+
+            <div class="masters-grid">
+                <div class="master-card">
+                    <h3 class="master-name">DAVID GOGGINS</h3>
+                    <p class="master-title">Navy SEAL · Ultra-Maratonista</p>
+                    <p class="master-description">
+                        Perdió 100 libras en 3 meses. Corrió 100 millas con huesos rotos. Su protocolo para romper el límite del 40% está incluido completo.
+                    </p>
+                    <div class="master-quote">
+                        "La única forma de convertirse en el mejor es estar dispuesto a hacer lo que otros no harán."
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <h3 class="master-name">MARK DIVINE</h3>
+                    <p class="master-title">Comandante SEAL · Creador de SEALFIT</p>
+                    <p class="master-description">
+                        Entrenó a miles de operadores para funcionar bajo presión extrema. Su sistema de "dominio mental" es la base del entrenamiento SEAL moderno.
+                    </p>
+                    <div class="master-quote">
+                        "El control de tu mente es el control de tu destino."
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <h3 class="master-name">MARCO AURELIO</h3>
+                    <p class="master-title">Emperador Romano · Filósofo Estoico</p>
+                    <p class="master-description">
+                        Gobernó el imperio más poderoso del mundo mientras enfrentaba plagas, traiciones y guerra. Sus "Meditaciones" son el manual de resistencia mental definitivo.
+                    </p>
+                    <div class="master-quote">
+                        "Tienes poder sobre tu mente, no sobre eventos externos."
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <h3 class="master-name">VIKTOR FRANKL</h3>
+                    <p class="master-title">Sobreviviente de Auschwitz · Logoterapia</p>
+                    <p class="master-description">
+                        Encontró significado en el campo de concentración. Su descubrimiento: el "por qué" te permite soportar cualquier "cómo". Sistema completo incluido.
+                    </p>
+                    <div class="master-quote">
+                        "Cuando no podemos cambiar la situación, debemos cambiarnos a nosotros mismos."
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <h3 class="master-name">TIM GROVER</h3>
+                    <p class="master-title">Entrenador de Jordan & Kobe</p>
+                    <p class="master-description">
+                        Entrenó a los atletas más implacables de la historia. Su fórmula: intensidad sostenida sin excusas. "Relentless" es su código operativo.
+                    </p>
+                    <div class="master-quote">
+                        "Los buenos quieren ser grandes. Los grandes quieren ser inolvidables."
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <h3 class="master-name">MICHAEL EASTER</h3>
+                    <p class="master-title">Autor de "The Comfort Crisis"</p>
+                    <p class="master-description">
+                        Investigó cómo la comodidad moderna está destruyendo nuestro rendimiento. Su solución: incomodidad dosificada estratégicamente.
+                    </p>
+                    <div class="master-quote">
+                        "Somos la especie más cómoda que ha existido. Y estamos pagando el precio."
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <h3 class="master-name">WIM HOF</h3>
+                    <p class="master-title">El Hombre de Hielo</p>
+                    <p class="master-description">
+                        Puede controlar su sistema inmune voluntariamente. No es magia. Es manipulación consciente de química sanguínea mediante respiración específica. Protocolo completo incluido.
+                    </p>
+                    <div class="master-quote">
+                        "El frío es un maestro noble. Te muestra quién eres realmente."
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <h3 class="master-name">EPICTETO</h3>
+                    <p class="master-title">Esclavo que se volvió Filósofo</p>
+                    <p class="master-description">
+                        Nació esclavo. Murió libre mental y filosóficamente más poderoso que emperadores. Su enseñanza: control lo que puedes, acepta lo que no. Sistema completo aplicado.
+                    </p>
+                    <div class="master-quote">
+                        "No son los eventos los que nos perturban, sino nuestra interpretación de ellos."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phases Section -->
+    <section class="section phases-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ESTRUCTURA DEL SISTEMA</span>
+                <h2 class="section-title text-red">DOS FASES. NINGUNA TEORÍA VACÍA.</h2>
+                <p class="section-description">
+                    Cada capítulo incluye: CLAVES PARA RECORDAR (principios destilados) + CÓMO EJECUTAR ESTO (protocolos paso a paso) + ERRORES COMUNES (qué evitar).
+                </p>
+            </div>
+
+            <div class="phase-container">
+                <!-- Phase 1 -->
+                <div class="phase-block">
+                    <div class="phase-header">
+                        <div class="phase-number">01</div>
+                        <div class="phase-info">
+                            <h3>FASE PSICOLÓGICA</h3>
+                            <p class="phase-subtitle">12 Capítulos · Protocolos Mentales de Operadores de Élite</p>
+                        </div>
+                    </div>
+
+                    <div class="chapters-grid">
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 1</span>
+                            <h4 class="chapter-title">La Regla del 40%</h4>
+                            <p class="chapter-description">
+                                El gobernador mental que te detiene. Protocolo Goggins para negociar con tu cerebro y acceder al 60% restante.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 2</span>
+                            <h4 class="chapter-title">El Poder del Diálogo Interno</h4>
+                            <p class="chapter-description">
+                                Sistema para controlar la voz en tu cabeza antes de que te controle a ti. Protocolo de reprogramación cognitiva.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 3</span>
+                            <h4 class="chapter-title">Dominio de la Incomodidad</h4>
+                            <p class="chapter-description">
+                                Cómo usar incomodidad dosificada para expandir capacidad. No es "sufrir más", es sufrir estratégicamente.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 4</span>
+                            <h4 class="chapter-title">Construcción de Identidad</h4>
+                            <p class="chapter-description">
+                                Sistema para convertirte en quien necesitas ser. Protocolo de reinvención basado en acción, no en afirmaciones.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 5</span>
+                            <h4 class="chapter-title">Respiración Táctica</h4>
+                            <p class="chapter-description">
+                                Caja de Respiración SEAL + Protocolo Wim Hof. Control fisiológico mediante técnicas específicas de respiración.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 6</span>
+                            <h4 class="chapter-title">Visualización de Alto Rendimiento</h4>
+                            <p class="chapter-description">
+                                No es "imaginar el éxito". Es ensayo mental específico usado por SEALs antes de misiones. Protocolo completo.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 7</span>
+                            <h4 class="chapter-title">Control de Enfoque</h4>
+                            <p class="chapter-description">
+                                Sistema para mantener atención sostenida en lo que importa. Basado en entrenamiento de operadores de élite.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 8</span>
+                            <h4 class="chapter-title">Filosofía Estoica Aplicada</h4>
+                            <p class="chapter-description">
+                                Marco Aurelio y Epicteto destilados. No es filosofía abstracta. Es sistema operativo para decisiones bajo presión.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 9</span>
+                            <h4 class="chapter-title">Logoterapia de Frankl</h4>
+                            <p class="chapter-description">
+                                Encontrar significado en cualquier situación. Sistema completo para anclar propósito incluso en sufrimiento.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 10</span>
+                            <h4 class="chapter-title">Rendimiento Relentless</h4>
+                            <p class="chapter-description">
+                                Fórmula de Tim Grover para intensidad sostenida. Cómo mantener estándar de élite sin burnout.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 11</span>
+                            <h4 class="chapter-title">Gestión de Adversidad</h4>
+                            <p class="chapter-description">
+                                Protocolo para funcionar cuando todo se derrumba. Basado en experiencias de campo de batalla y supervivencia extrema.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 12</span>
+                            <h4 class="chapter-title">Sistemas vs. Objetivos</h4>
+                            <p class="chapter-description">
+                                Por qué los objetivos fallan y los sistemas ganan. Cómo construir protocolos que funcionen incluso sin motivación.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="phase-features">
+                        <div class="feature-badge">
+                            <span class="feature-badge-icon">✓</span>
+                            <span class="feature-badge-text">Claves para Recordar en cada capítulo</span>
+                        </div>
+                        <div class="feature-badge">
+                            <span class="feature-badge-icon">✓</span>
+                            <span class="feature-badge-text">Protocolos Paso a Paso ejecutables hoy</span>
+                        </div>
+                        <div class="feature-badge">
+                            <span class="feature-badge-icon">✓</span>
+                            <span class="feature-badge-text">Lista de Errores Comunes a evitar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phase-block">
+                    <div class="phase-header">
+                        <div class="phase-number">02</div>
+                        <div class="phase-info">
+                            <h3>FASE BIOLÓGICA</h3>
+                            <p class="phase-subtitle">8 Capítulos · Optimización del Hardware Neural</p>
+                        </div>
+                    </div>
+
+                    <div class="chapters-grid">
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 13</span>
+                            <h4 class="chapter-title">El Cerebro como Motor</h4>
+                            <p class="chapter-description">
+                                Neurobiología básica sin jerga. Qué es realmente tu cerebro, cómo funciona, y qué puedes controlar.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 14</span>
+                            <h4 class="chapter-title">Arquitectura del Sueño</h4>
+                            <p class="chapter-description">
+                                Sistema glinfático, ciclos REM, y por qué dormir mal es sabotaje autoimpuesto. Protocolo completo de higiene de sueño.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 15</span>
+                            <h4 class="chapter-title">Hidratación Estratégica</h4>
+                            <p class="chapter-description">
+                                No es "beber 8 vasos". Es timing, minerales, temperatura. Protocolo específico para rendimiento cognitivo óptimo.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 16</span>
+                            <h4 class="chapter-title">Nutrición Neural</h4>
+                            <p class="chapter-description">
+                                Omega-3 DHA, fosfolípidos, y por qué tus "cables" neuronales dependen de las grasas que comes. Protocolo nutricional.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 17</span>
+                            <h4 class="chapter-title">Control de Glucosa</h4>
+                            <p class="chapter-description">
+                                Glicación, picos de insulina, y cómo el azúcar en sangre destruye tu hardware. Sistema para estabilizar energía mental.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 18</span>
+                            <h4 class="chapter-title">Ejercicio para Cerebro</h4>
+                            <p class="chapter-description">
+                                BDNF, Zona 2, y por qué entrenar es fertilizar tus neuronas. Protocolo de ejercicio específico para cognición.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 19</span>
+                            <h4 class="chapter-title">Exposición al Frío</h4>
+                            <p class="chapter-description">
+                                Protocolo Wim Hof completo. Cómo el frío mejora mitocondrias, sistema inmune, y resistencia mental. Dosificación específica.
+                            </p>
+                        </div>
+
+                        <div class="chapter-item">
+                            <span class="chapter-number">Capítulo 20</span>
+                            <h4 class="chapter-title">Ayuno Intermitente</h4>
+                            <p class="chapter-description">
+                                Autofagia, claridad mental, y por qué comer constantemente sabotea cognición. Protocolo de ayuno estratégico.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="phase-features">
+                        <div class="feature-badge">
+                            <span class="feature-badge-icon">✓</span>
+                            <span class="feature-badge-text">Protocolos Medibles y Verificables</span>
+                        </div>
+                        <div class="feature-badge">
+                            <span class="feature-badge-icon">✓</span>
+                            <span class="feature-badge-text">Ciencia sin Jerga Académica</span>
+                        </div>
+                        <div class="feature-badge">
+                            <span class="feature-badge-icon">✓</span>
+                            <span class="feature-badge-text">Implementación Progresiva incluida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Section -->
+    <section class="section system-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">EL SISTEMA COMPLETO</span>
+                <h2 class="section-title text-accent">NO ES UN LIBRO. ES UN ARSENAL.</h2>
+                <p class="section-description">
+                    Cada elemento ha sido diseñado para que puedas implementarlo inmediatamente, sin necesidad de "leer todo primero".
+                </p>
+            </div>
+
+            <div class="system-grid">
+                <div class="system-card">
+                    <div class="system-icon">📋</div>
+                    <h3 class="system-title">PROTOCOLOS PASO A PASO</h3>
+                    <p class="system-description">
+                        No consejos vagos. Cada capítulo termina con "CÓMO EJECUTAR ESTO" - instrucciones específicas que puedes seguir hoy.
+                    </p>
+                    <ul class="system-list">
+                        <li>Secuencias exactas numeradas</li>
+                        <li>Timing y dosificación especificados</li>
+                        <li>Variables a monitorear incluidas</li>
+                    </ul>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-icon">🔑</div>
+                    <h3 class="system-title">CLAVES DESTILADAS</h3>
+                    <p class="system-description">
+                        Cada capítulo incluye "CLAVES PARA RECORDAR" - los principios más importantes condensados en puntos accionables.
+                    </p>
+                    <ul class="system-list">
+                        <li>Esencia sin relleno</li>
+                        <li>Principios fundamentales primero</li>
+                        <li>Referencia rápida para repaso</li>
+                    </ul>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-icon">📊</div>
+                    <h3 class="system-title">MEDIBLE Y VERIFICABLE</h3>
+                    <p class="system-description">
+                        Todo protocolo incluye métricas para rastrear. Si no puedes medirlo, no puedes mejorarlo.
+                    </p>
+                    <ul class="system-list">
+                        <li>Variables específicas a monitorear</li>
+                        <li>Indicadores de progreso claros</li>
+                        <li>Ajustes basados en resultados</li>
+                    </ul>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-icon">🔬</div>
+                    <h3 class="system-title">FUNDAMENTO REAL</h3>
+                    <p class="system-description">
+                        Cada afirmación está respaldada por neurociencia, fisiología, o experiencia probada en campo. Cero pseudociencia.
+                    </p>
+                    <ul class="system-list">
+                        <li>Mecanismos biológicos explicados</li>
+                        <li>Referencias a investigación real</li>
+                        <li>Experiencia de operadores de élite</li>
+                    </ul>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-icon">⚡</div>
+                    <h3 class="system-title">IMPLEMENTACIÓN PROGRESIVA</h3>
+                    <p class="system-description">
+                        No necesitas hacer todo a la vez. Sistema diseñado para construcción gradual y sostenible.
+                    </p>
+                    <ul class="system-list">
+                        <li>Comienza con un protocolo</li>
+                        <li>Domina antes de agregar más</li>
+                        <li>Construye momentum sostenible</li>
+                    </ul>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-icon">⚠️</div>
+                    <h3 class="system-title">LISTA DE ERRORES COMUNES</h3>
+                    <p class="system-description">
+                        Aprende de los errores de otros. Cada capítulo incluye trampas comunes y cómo evitarlas.
+                    </p>
+                    <ul class="system-list">
+                        <li>Errores de implementación típicos</li>
+                        <li>Cómo identificarlos temprano</li>
+                        <li>Correcciones específicas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgency Section -->
+    <section class="section urgency-section">
+        <div class="container">
+            <div class="urgency-content">
+                <h2 class="section-title text-red">CADA DÍA QUE PASAS SIN ESTE SISTEMA...</h2>
+                
+                <p class="urgency-statement">
+                    ...es otro día operando al <strong>40% de tu capacidad real</strong>. 
+                    Es otro día con tus neuronas siendo glicadas. 
+                    Es otro día sin limpiar toxinas cerebrales durante el sueño. 
+                    Es otro día tomando decisiones con la corteza prefrontal sin glucosa. 
+                    Es otro día sin acceder a los protocolos que los operadores de élite usan como rutina.
+                </p>
+
+                <div class="urgency-metrics">
+                    <div class="metric-box">
+                        <div class="metric-number">60%</div>
+                        <div class="metric-label">De capacidad sin usar</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">365</div>
+                        <div class="metric-label">Días de degradación anual</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">CERO</div>
+                        <div class="metric-label">Días para implementar</div>
+                    </div>
+                </div>
+
+                <p class="urgency-statement">
+                    La pregunta no es si necesitas esto. La pregunta es: <strong>¿cuánto tiempo más vas a operar con los frenos puestos?</strong>
+                </p>
+
+                <a href="https://pay.hotmart.com/V104363927J" class="btn btn-primary btn-pulse mb-lg">ACCEDER AL SISTEMA AHORA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="section final-cta-section">
+        <div class="container">
+            <div class="final-cta-content">
+                <h2 class="section-title">ES MOMENTO DE DECIDIR</h2>
+                
+                <div class="decision-frame">
+                    <div class="decision-option current">
+                        <h3 class="decision-label">CONTINUAR COMO AHORA</h3>
+                        <ul class="decision-list">
+                            <li>Operar al 40% sin saberlo</li>
+                            <li>Degradación neural acumulada</li>
+                            <li>Decisiones con corteza sin glucosa</li>
+                            <li>Sueño sin limpieza glinfática</li>
+                            <li>Hardware neural con "aislante barato"</li>
+                            <li>Teoría motivacional sin protocolos</li>
+                        </ul>
+                    </div>
+
+                    <div class="decision-option future">
+                        <h3 class="decision-label">ACCEDER AL SISTEMA</h3>
+                        <ul class="decision-list">
+                            <li>Protocolos para negociar con el gobernador</li>
+                            <li>Control de glicación y química sanguínea</li>
+                            <li>Sistema glinfático optimizado</li>
+                            <li>Nutrición neural específica</li>
+                            <li>Respiración táctica para control fisiológico</li>
+                            <li>20 capítulos · 269 páginas · Implementación inmediata</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a href="https://pay.hotmart.com/V104363927J" class="btn btn-primary btn-pulse">ACCEDER AL SISTEMA COMPLETO</a>
+                
+                <p class="price-note">
+                    * El precio del sistema completo está disponible en la página de pago
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer Section -->
+    <section class="disclaimer-section">
+        <div class="container">
+            <div class="disclaimer-content">
+                <h4 class="disclaimer-title">Aviso Importante</h4>
+                <p>
+                    Toda la información contenida en este sistema está basada en investigación científica verificada, experiencias documentadas de operadores de élite, y principios de neurobiología y fisiología establecidos. Sin embargo, este material es solo para fines informativos y educativos. Antes de implementar cualquier protocolo que involucre cambios en dieta, ejercicio, suplementación, exposición al frío, ayuno, o cualquier otra intervención fisiológica, consulta con profesionales médicos calificados. Los protocolos descritos son herramientas poderosas que requieren aplicación responsable y adaptación a circunstancias individuales. El autor y los distribuidores de este sistema no se hacen responsables por el uso inadecuado de la información proporcionada.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Observe phase blocks
+        document.querySelectorAll('.phase-block').forEach(block => {
+            observer.observe(block);
+        });
+
+        // Remove loading bar after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loadingBar = document.querySelector('.loading-bar');
+                if (loadingBar) {
+                    loadingBar.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingBar.style.display = 'none';
+                    }, 500);
+                }
+            }, 1500);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Track scroll depth for analytics
+        let maxScrollDepth = 0;
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY + window.innerHeight) / document.body.scrollHeight * 100;
+            if (scrollPercent > maxScrollDepth) {
+                maxScrollDepth = scrollPercent;
+                // You can send this to analytics here
+                // console.log('Max scroll depth:', Math.round(maxScrollDepth));
+            }
+        });
+    </script>
+</body>
+</html>
